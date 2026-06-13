@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Feedback | Dino Builder, Christchurch</title>
+<meta name="description" content="Share your feedback with Dino Builder so we can put things right." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23211c16'/%3E%3Ctext x='50' y='70' font-family='Georgia,serif' font-size='62' fill='%23bf5b3d' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="subpage">
+
+<nav class="nav scrolled">
+  <a href="index.html" class="nav-logo">Dino<span>.</span> Builder</a>
+  <div class="nav-links">
+    <a href="index.html#services">Services</a>
+    <a href="index.html#work">Our Work</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+  <a href="tel:+64221898364" class="nav-phone">022 189 8364</a>
+  <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<section class="sub-hero">
+  <div class="wrap">
+    <h1>Tell us how we can do better</h1>
+    <p>Thanks for being honest. Your feedback comes straight to Bernadino — we read every message and we want the chance to put things right.</p>
+  </div>
+</section>
+
+<div class="sub-body">
+  <div class="wrap">
+    <form class="form" id="fbForm" style="max-width:620px;margin:0 auto" action="https://formsubmit.co/dinobuilder22@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Private feedback — Dino Builder website" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_next" value="https://dino-builder-demo.vercel.app/private.html?sent=1" />
+      <div class="field"><label for="name">Name</label><input type="text" id="name" name="name" required placeholder="Your name" /></div>
+      <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" required placeholder="you@email.com" /></div>
+      <div class="field"><label for="rating">Your rating</label><input type="text" id="rating" name="rating" readonly /></div>
+      <div class="field"><label for="feedback">What could we have done better?</label><textarea id="feedback" name="feedback" required placeholder="Tell us what happened and how we can make it right."></textarea></div>
+      <button type="submit" class="btn btn-primary">Send feedback</button>
+      <p class="form-note">This goes privately to Dino Builder — it won't be posted publicly.</p>
+    </form>
+
+    <div class="success" id="thanks">
+      <div class="success-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h2>Thank you</h2>
+      <p>We've received your feedback and Bernadino will be in touch. We genuinely appreciate you giving us the chance to make it right.</p>
+      <p style="margin-top:22px"><a href="index.html" class="btn btn-ghost">Back to home</a></p>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-bot" style="border-top:none;padding-top:0">
+      <span>© <span id="yr"></span> Dino Builder · Christchurch, New Zealand</span>
+      <span><a href="terms.html">Terms &amp; Conditions</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var params = new URLSearchParams(window.location.search);
+  var rating = params.get('rating');
+  var ratingField = document.getElementById('rating');
+  if (rating && /^[1-5]$/.test(rating)) {
+    ratingField.value = rating + ' out of 5 stars';
+  } else {
+    ratingField.value = 'Not specified';
+  }
+  // Success state if returned from FormSubmit
+  if (params.get('sent') === '1') {
+    document.getElementById('fbForm').style.display = 'none';
+    document.querySelector('.sub-hero h1').textContent = 'Thanks for your feedback';
+    document.getElementById('thanks').classList.add('show');
+  }
+</script>
+</body>
+</html>
